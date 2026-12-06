@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя 🐱</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff3f6;--bg2:#ffd9e4;--ink:#4a1d3a;--soft:#9a5b7b;--accent:#e0457b;--card:#fffdfd;--onaccent:#fff;--glow:rgba(224,69,123,.22);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1024;--bg2:#3b1838;--ink:#ffeaf1;--soft:#e8b0c8;--accent:#ff7fa8;--card:#2c1832;--onaccent:#2a0f1e;--glow:rgba(255,127,168,.2)}}
+:root[data-theme="dark"]{--bg:#1e1024;--bg2:#3b1838;--ink:#ffeaf1;--soft:#e8b0c8;--accent:#ff7fa8;--card:#2c1832;--onaccent:#2a0f1e;--glow:rgba(255,127,168,.2)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font:18px/1.6 'Nunito',system-ui,sans-serif;display:flex;justify-content:center;overflow-x:hidden}
+main{position:relative;z-index:1;width:100%;max-width:480px;min-height:100vh;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1,h2{margin:0;font-family:'Caveat',cursive;font-weight:700;line-height:1.1}
+h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+.sub{color:var(--soft);margin:12px 0 26px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 32px;background:var(--accent);color:var(--onaccent);cursor:pointer;box-shadow:0 8px 22px var(--glow);transition:transform .15s}
+button:active{transform:scale(.96)}
+button.ghost{background:transparent;color:var(--accent);box-shadow:none;padding:14px 18px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.screen{display:none}.screen.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+.cat{width:140px;height:140px;display:block;margin:0 auto 10px;overflow:visible}
+.cat .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.float{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env{position:relative;width:230px;height:156px;margin:6px auto 30px;background:linear-gradient(160deg,#ffc2d4,#ff9fbd);border-radius:10px;box-shadow:0 14px 34px var(--glow)}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,transparent 49%,rgba(255,255,255,.35) 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49%,rgba(255,255,255,.35) 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:86px;background:#ff8fb1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease}
+.seal{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-size:34px;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+.stage{position:relative}
+.card{background:var(--card);border-radius:30px;padding:30px 24px 34px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 44px var(--glow);border:2px solid color-mix(in srgb,var(--accent) 18%,transparent);touch-action:pan-y}
+.card h2{font-size:clamp(1.9rem,8.4vw,2.4rem);line-height:1.2}
+.card.go{animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(var(--from,40px)) rotate(var(--rot,2deg))}to{opacity:1;transform:none}}
+.dots{display:flex;gap:8px;justify-content:center;margin:22px 0 18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.3;transition:all .3s}
+.dots i.on{background:var(--accent);opacity:1;width:22px;border-radius:6px}
+.nav{display:flex;justify-content:center;align-items:center;gap:8px}
+.letter{background:var(--card);border-radius:30px;padding:28px 24px;text-align:left;box-shadow:0 14px 44px var(--glow);border:2px solid color-mix(in srgb,var(--accent) 18%,transparent)}
+.letter p{margin:0 0 14px;opacity:0;animation:fade .7s ease forwards}
+.letter p:nth-child(2){animation-delay:.5s}.letter p:nth-child(3){animation-delay:1s}.letter p:nth-child(4){animation-delay:1.5s}
+.sign{font-family:'Caveat',cursive;font-size:1.9rem;color:var(--accent);margin:18px 0 0!important;line-height:1.2}
+.grid{display:grid;gap:14px;margin-top:6px}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:24px;padding:16px 18px;box-shadow:0 10px 30px var(--glow);font-weight:600}
+.tile .e{font-size:34px}.tile b{font-family:'Caveat',cursive;font-size:1.7rem;display:block;line-height:1.1;color:var(--accent)}.tile small{color:var(--soft);font-weight:400}
+details.d{background:var(--card);border-radius:22px;padding:2px 20px;margin-bottom:12px;text-align:left;box-shadow:0 10px 30px var(--glow)}
+details.d summary{cursor:pointer;font-weight:700;padding:15px 0;list-style:none}
+details.d summary::-webkit-details-marker{display:none}
+details.d[open] summary{color:var(--accent)}
+details.d p{margin:0 0 14px}
+.stamp{display:inline-block;border:3px solid var(--accent);color:var(--accent);border-radius:10px;padding:1px 10px;font-weight:800;font-size:.8rem;letter-spacing:.08em;transform:rotate(-5deg)}
+.ball{width:180px;height:180px;border-radius:50%;margin:8px auto 22px;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffb3cc,var(--accent) 60%,#8f1f4d);color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.35);box-shadow:0 14px 34px var(--glow)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}.letter p{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+ <section class="screen on" id="s0">
+  <div id="k0" class="float" aria-hidden="true"></div>
+  <h1>Это тебе</h1>
+  <p class="sub">Маленькое письмо с большим секретом</p>
+  <button class="env" id="env" aria-label="Открыть конверт" style="display:block;padding:0"><span class="flap"></span><span class="seal">💌</span></button>
+  <p class="sub" style="margin:0">Нажми на конверт</p>
+ </section>
+
+ <section class="screen" id="s1">
+  <div class="stage"><div class="card" id="card"><div id="kc" aria-hidden="true"></div><h2 id="txt"></h2></div></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="nav"><button class="ghost" id="prev" aria-label="Назад">← Назад</button><button id="next">Дальше</button></div>
+  <p style="margin:14px 0 0"><button class="ghost" data-go="3">К сюрпризам</button></p>
+ </section>
+
+ <section class="screen" id="s2">
+  <div id="k2" class="float" aria-hidden="true"></div>
+  <h1 style="margin-bottom:20px">Пара слов тебе</h1>
+  <div class="letter">
+   <p>Знаешь, что самое смешное? Ты, кажется, единственная, кто не замечает, какая ты классная.</p>
+   <p>Все остальные замечают: и улыбку, и смех, и то, как ты умеешь поддержать именно тогда, когда это нужнее всего.</p>
+   <p>Так что, если вдруг накроет, заходи сюда. Всё это лежит тут и никуда не денется.</p>
+   <p class="sign">Обнимаю крепко 🐾</p>
+  </div>
+  <p style="margin-top:22px"><button data-go="3">К сюрпризам 🎁</button></p>
+ </section>
+
+ <section class="screen" id="s3">
+  <div id="k3" class="float" aria-hidden="true"></div>
+  <h1>Выбирай, что открыть</h1>
+  <p class="sub">Тут спрятано ещё много всего 🎁</p>
+  <div class="grid">
+   <button class="tile" data-go="1"><span class="e">💗</span><span><b>Что я в тебе вижу</b><small>8 карточек с котиками</small></span></button>
+   <button class="tile" data-go="4"><span class="e">💌</span><span><b>Открой, когда…</b><small>письма на разные случаи</small></span></button>
+   <button class="tile" data-go="5"><span class="e">🎟️</span><span><b>Талончики</b><small>действительны всегда</small></span></button>
+   <button class="tile" data-go="6"><span class="e">🔮</span><span><b>Шар котика</b><small>предсказание на сегодня</small></span></button>
+   <button class="tile" data-go="2"><span class="e">🌷</span><span><b>Пара слов тебе</b><small>самое главное</small></span></button>
+  </div>
+ </section>
+
+ <section class="screen" id="s4">
+  <h1 style="margin-bottom:20px">Открой, когда…</h1>
+  <details class="d"><summary>💔 …грустно</summary><p>Эй, иди сюда, обнимаю. Грусть как погода: она проходит, даже если сейчас кажется, что нет. Налей чего-нибудь тёплого и вспомни, когда ты последний раз смеялась до слёз. Вот это и есть настоящая ты.</p></details>
+  <details class="d"><summary>🪞 …смотришь на себя слишком строго</summary><p>Зеркало врёт: оно не умеет ��оказать, как ты светишься, когда смеёшься. Верь людям, а не стеклу.</p></details>
+  <details class="d"><summary>💪 …не веришь, что справишься</summary><p>Сколько раз ты думала «не смогу» и всё равно могла? Статистика на твоей стороне, и счёт всё время растёт.</p></details>
+  <details class="d"><summary>😸 …хочется улыбнуться</summary><p>Мяу. Если не помогло, повторяю: мяу-мяу-мяу 🐱 Улыбнулась? Я так и знал.</p></details>
+  <p style="margin-top:20px"><button class="ghost" data-go="3">← К сюрпризам</button></p>
+ </section>
+
+ <section class="screen" id="s5">
+  <h1 style="margin-bottom:8px">Талончики</h1>
+  <p class="sub" style="margin-top:0">Нажми на талон, чтобы активировать</p>
+  <details class="d"><summary>🤗 Талон на ��бнимашки</summary><p>Без срока годности и без ограничений. <span class="stamp">ДЕЙСТВИТЕЛЕН</span></p></details>
+  <details class="d"><summary>☕ Талон на вкусняшку</summary><p>Кофе, чай или что-нибудь сладкое, на твой выбор. <span class="stamp">ДЕЙСТВИТЕЛЕН</span></p></details>
+  <details class="d"><summary>👂 Талон «просто выслушаю»</summary><p>В любое время, даже если надо просто повыть в трубку. <span class="stamp">ДЕЙСТВИТЕЛЕН</span></p></details>
+  <details class="d"><summary>😂 Талон на мемы</summary><p>Персональная доставка, пока не улыбнёшься. <span class="stamp">ДЕЙСТВИТЕЛЕН</span></p></details>
+  <p style="margin-top:20px"><button class="ghost" data-go="3">← К сюрпризам</button></p>
+ </section>
+
+ <section class="screen" id="s6">
+  <h1 style="margin-bottom:8px">Шар котика</h1>
+  <p class="sub" style="margin-top:0">Что тебя ждёт сегодня?</p>
+  <div class="ball" id="ball">Нажми на кнопку, и котики всё расскажут 🐾</div>
+  <button id="ask">Спросить котиков</button>
+  <p style="margin-top:20px"><button class="ghost" data-go="3">← К сюрпризам</button></p>
+ </section>
+</main>
+<script>
+var lines=["Твоя улыбка — это читерство. Рядом с ней невозможно оставаться хмурым.","Ты замечаешь то, что другие пропускают. С тобой чувствуешь, что тебя правда слушают.","Ты тёплая. Не из вежливости, а по-настоящему, от тебя и на душе теплеет.","С тобой можно молчать, ржать до слёз и говорить о серьёзном. И везде нормально.","Когда ты смеёшься, хочется смеяться вместе, даже если не знаешь над чем.","Ты сильнее, чем думаешь. Правда. Просто к себе ты строже всех.","Ты красивая. Не «если присмотреться», а вот просто так, без оговорок.","Короче, ты классная. С тобой мир лучше, и это даже не обсуждается 🐾"];
+var oracle=["Сегодня тебя ждёт что-то приятное. Котики видели, они не врут.","Кто-то сегодня подумает о тебе и улыбнётся.","Ты справишься. Шар в этом абсолютно уверен.","Вероятность хорошего дня: 97%. Остальные 3% — на вкусняшку.","Тебе стоит себя похвалить. Прямо сейчас, вслух.","Сегодня твоя улыбка спасёт чей-то день. Не жадничай.","Звёзды говорят: пора налить чего-нибудь вкусного и выдохнуть."];
+var cols=[['#ffc9a0','#fff'],['#d8d8e2','#ffd1dc'],['#4a4a5c','#ffd1dc'],['#ffe7ae','#fff'],['#ecd0a8','#ffd1dc'],['#bcd9f5','#fff'],['#f9b2c2','#fff'],['#dcc6f3','#fff']];
+var acc=['<path d="M62 24l-14-10v20zM88 24l14-10v20z" fill="#e0457b"/><circle cx="75" cy="24" r="6" fill="#c92e66"/>','<text x="75" y="26" font-size="24" text-anchor="middle">🌸</text>','<text x="75" y="26" font-size="24" text-anchor="middle">✨</text>','<text x="112" y="40" font-size="24">🌷</text>','<text x="75" y="28" font-size="24" text-anchor="middle">🎀</text>','<text x="75" y="26" font-size="26" text-anchor="middle">👑</text>','<text x="108" y="38" font-size="22">💗</text>','<text x="75" y="26" font-size="24" text-anchor="middle">⭐</text>'];
+function cat(n){var m=n%8,c=cols[m],e=m===2?'#fff':'#4a1d3a';
+return '<svg class="cat" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><path d="M30 66L36 16 72 42zM120 66L114 16 78 42z" fill="'+c[0]+'"/><path d="M41 52l3-24 17 15zM109 52l-3-24-17 15z" fill="'+c[1]+'"/><ellipse cx="75" cy="88" rx="54" ry="47" fill="'+c[0]+'"/><g class="eye"><ellipse cx="54" cy="86" rx="7.5" ry="9.5" fill="'+e+'"/><circle cx="56.5" cy="82" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="96" cy="86" rx="7.5" ry="9.5" fill="'+e+'"/><circle cx="98.5" cy="82" r="3" fill="#fff"/></g><ellipse cx="38" cy="102" rx="10" ry="6.5" fill="#ff8fb1" opacity=".6"/><ellipse cx="112" cy="102" rx="10" ry="6.5" fill="#ff8fb1" opacity=".6"/><path d="M70 98h10l-5 6z" fill="#e0457b"/><path d="M75 104q-6 10-14 4M75 104q6 10 14 4" stroke="'+e+'" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M24 94l-18-4M24 102l-18 4M126 94l18-4M126 102l18 4" stroke="'+e+'" stroke-width="2" stroke-linecap="round" opacity=".5"/>'+acc[m]+'</svg>'}
+function $(x){return document.getElementById(x)}
+$('k0').innerHTML=cat(0);$('k3').innerHTML=cat(4);
+$('k2').innerHTML='<div style="display:flex;justify-content:center;gap:0">'+[3,1,5].map(function(n){return cat(n).replace('class="cat"','class="cat" style="width:92px;height:92px"')}).join('')+'</div>';
+var P=['🌸','🌷','💗','✨','🌸'];
+for(var q=0;q<14;q++){var p=document.createElement('span');p.className='petal';p.textContent=P[q%5];p.style.left=(q*7.3)%100+'vw';p.style.fontSize=(14+q%4*5)+'px';p.style.animationDuration=(11+q%5*3)+'s';p.style.animationDelay=(-q*2.1)+'s';p.style.setProperty('--dx',((q%2?1:-1)*(20+q*3))+'px');document.body.appendChild(p)}
+var i=0,s=[].slice.call(document.querySelectorAll('.screen')),dots=$('dots'),card=$('card');
+lines.forEach(function(){dots.appendChild(document.createElement('i'))});
+function show(n){s.forEach(function(e,k){e.classList.toggle('on',k===n)});window.scrollTo(0,0)}
+function render(d){$('txt').textContent=lines[i];$('kc').innerHTML=cat(i);
+card.style.setProperty('--from',(d>=0?40:-40)+'px');card.style.setProperty('--rot',(d>=0?2:-2)+'deg');
+card.classList.remove('go');void card.offsetWidth;card.classList.add('go');
+[].forEach.call(dots.children,function(x,k){x.classList.toggle('on',k===i)});
+$('next').textContent=i===lines.length-1?'К сюрпризам 🎁':'Дальше';$('prev').style.visibility=i?'visible':'hidden'}
+function go(d){if(d>0&&i===lines.length-1){show(3);return}i=Math.max(0,i+d);render(d)}
+$('env').onclick=function(){this.classList.add('open');setTimeout(function(){show(3)},900)};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var n=+b.dataset.go;if(n===1){i=0;render(1)}show(n)});
+var last=-1;$('ask').onclick=function(){var r;do{r=Math.floor(Math.random()*oracle.length)}while(r===last);last=r;$('ball').textContent=oracle[r]};
+$('next').onclick=function(){go(1)};$('prev').onclick=function(){go(-1)};
+
+var x0=null;card.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+card.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+</script>
+</body>
+</html>
